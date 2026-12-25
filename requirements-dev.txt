@@ -1,0 +1,14 @@
+# Full requirements: pipeline, analytics, notebook, documentation
+-r requirements.txt
+pandas>=3.0
+scipy>=1.13
+matplotlib>=3.9
+seaborn>=0.13
+reportlab>=4.0
+openpyxl>=3.1
+duckdb>=1.0
+kaleido>=1.0
+nbformat>=5.10
+nbconvert>=7.16
+ipykernel>=6.29
+statsmodels>=0.14

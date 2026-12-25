@@ -1,0 +1,5 @@
+cluster,stations,total_trips,trips_per_active_day,share_member,share_electric,share_weekend,share_am_peak,share_pm_peak,mean_duration_min,mean_distance_km,net_flow_ratio,lat,lng,description
+1,49,1331000.0,42.9287,0.4374,0.3792,0.3825,0.1193,0.3324,26.6154,2.6335,0.0068,41.875,-87.6186,"Stands out by: higher mean duration, lower member share, higher weekend share."
+2,210,4504882.0,30.4673,0.7008,0.4651,0.2373,0.1923,0.3379,13.7462,1.9021,0.0119,41.8733,-87.6363,"Stands out by: lower mean distance, lower latitude, lower weekend share."
+3,229,2861142.0,18.3845,0.6595,0.5222,0.3071,0.1737,0.3195,15.3777,2.4798,-0.0078,41.9414,-87.6745,"Stands out by: higher latitude, lower longitude."
+4,32,125151.0,7.6705,0.6479,0.8616,0.2352,0.1473,0.3705,13.18,2.4814,0.064,41.9162,-87.679,"Stands out by: higher e-bike share, higher net-flow ratio, lower demand."

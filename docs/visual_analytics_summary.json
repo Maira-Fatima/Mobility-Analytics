@@ -1,0 +1,19 @@
+{
+  "stations_clustered": 520,
+  "min_trips": 2000,
+  "best_k": 4,
+  "silhouette": 0.20532984948982919,
+  "stability_ari": 0.741222312548569,
+  "pca_var": [
+    0.259407861196566,
+    0.22223768270818917
+  ],
+  "anomaly_days_weekday_adjusted": 61,
+  "anomaly_days_unadjusted": 72,
+  "days_with_baseline": 703,
+  "anomaly_high": 33,
+  "anomaly_low": 28,
+  "flagged_on_us_holiday": 2,
+  "share_stations_negative_silhouette": 0.08076923076923077,
+  "silhouette_reading": "very weak structure (no substantial structure on the usual scale)"
+}

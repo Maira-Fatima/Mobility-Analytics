@@ -1,0 +1,49 @@
+{
+  "files": 24,
+  "rows_read": 11413562,
+  "duplicate_rows_removed": 211,
+  "rows_clean": 11413351,
+  "stations_canonical": 1966,
+  "raw_station_spellings": 2033,
+  "ids_with_multiple_names": 138,
+  "names_with_multiple_ids": 1668,
+  "station_id_name_pairs": 3786,
+  "first_trip": "2024-01-01 00:00:39",
+  "last_trip": "2025-12-31 23:53:24",
+  "absent_months": [],
+  "valid_duration_trips": 11122034,
+  "nonpositive_duration": 752,
+  "under_1_min": 277427,
+  "over_24h": 13138,
+  "missing_start_station": 2258601,
+  "missing_end_station": 2347878,
+  "od_pairs_total": 264280,
+  "od_pairs_kept": 45276,
+  "thresholds": {
+    "min_valid_minutes": 1.0,
+    "max_valid_minutes": 1440.0,
+    "lat": [
+      41.6,
+      42.1
+    ],
+    "lng": [
+      -88.0,
+      -87.4
+    ],
+    "od_min_trips": 30
+  },
+  "totals": {
+    "rows_final": 11413351,
+    "renamed_start": 45790,
+    "renamed_end": 45878,
+    "missing_start_electric": 2190952,
+    "missing_start_classic": 0,
+    "missing_start_scooter": 67649,
+    "missing_end_electric": 2264459,
+    "missing_end_classic": 13079,
+    "missing_end_scooter": 70340,
+    "long_distance": 1464,
+    "round_trips": 419548,
+    "no_dist": 12849
+  }
+}

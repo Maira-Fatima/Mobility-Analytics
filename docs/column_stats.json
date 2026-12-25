@@ -1,0 +1,136 @@
+{
+  "nulls": {
+    "ride_id": 0,
+    "rideable_type": 0,
+    "member_casual": 0,
+    "started_at": 0,
+    "ended_at": 0,
+    "start_date": 0,
+    "year": 0,
+    "month": 0,
+    "year_month": 0,
+    "week_start": 0,
+    "weekday_num": 0,
+    "weekday": 0,
+    "hour": 0,
+    "is_weekend": 0,
+    "season": 0,
+    "day_part": 0,
+    "duration_min": 0,
+    "valid_duration": 0,
+    "duration_flag": 0,
+    "start_station_id": 2258601,
+    "start_station": 2258601,
+    "end_station_id": 2347878,
+    "end_station": 2347878,
+    "start_lat": 0,
+    "start_lng": 0,
+    "end_lat": 12849,
+    "end_lng": 12849,
+    "end_coord_status": 0,
+    "distance_km": 12849,
+    "has_start_station": 0,
+    "has_end_station": 0,
+    "round_trip": 0,
+    "source_file": 0
+  },
+  "minmax": {
+    "started_at": [
+      "2024-01-01 00:00:39",
+      "2025-12-31 23:53:24"
+    ],
+    "ended_at": [
+      "2024-01-01 00:04:20",
+      "2025-12-31 23:58:42"
+    ],
+    "start_date": [
+      "2024-01-01 00:00:00",
+      "2025-12-31 00:00:00"
+    ],
+    "duration_min": [
+      "-2748.32",
+      "1574.9"
+    ],
+    "distance_km": [
+      "0.0",
+      "40.256947"
+    ],
+    "start_lat": [
+      "41.64",
+      "42.07"
+    ],
+    "start_lng": [
+      "-87.91",
+      "-87.52"
+    ],
+    "end_lat": [
+      "41.6",
+      "42.1"
+    ],
+    "end_lng": [
+      "-87.99",
+      "-87.4"
+    ],
+    "hour": [
+      "0",
+      "23"
+    ],
+    "year": [
+      "2024",
+      "2025"
+    ],
+    "month": [
+      "1",
+      "12"
+    ],
+    "weekday_num": [
+      "0",
+      "6"
+    ]
+  },
+  "categories": {
+    "rideable_type": {
+      "classic_bike": 4683551,
+      "electric_bike": 6585463,
+      "electric_scooter": 144337
+    },
+    "member_casual": {
+      "member": 7262328,
+      "casual": 4151023
+    },
+    "season": {
+      "Autumn": 3489371,
+      "Spring": 2498326,
+      "Summer": 4448131,
+      "Winter": 977523
+    },
+    "day_part": {
+      "Evening peak (16-19)": 3824542,
+      "Midday (10-15)": 3891342,
+      "Morning peak (06-09)": 1910352,
+      "Night (20-23)": 1346704,
+      "Overnight (00-05)": 440411
+    },
+    "weekday": {
+      "Friday": 1690543,
+      "Monday": 1519208,
+      "Saturday": 1789502,
+      "Sunday": 1501306,
+      "Thursday": 1669742,
+      "Tuesday": 1591733,
+      "Wednesday": 1651317
+    },
+    "duration_flag": {
+      "non_positive": 752,
+      "over_24_h": 13138,
+      "under_1_min": 277427,
+      "valid": 11122034
+    },
+    "end_coord_status": {
+      "missing": 12727,
+      "out_of_area_removed": 122,
+      "valid": 11400502
+    }
+  },
+  "rows": 11413351
+}

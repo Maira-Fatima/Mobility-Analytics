@@ -1,0 +1,7 @@
+# Runtime requirements for the dashboard (used by Streamlit Community Cloud)
+streamlit>=1.50
+pandas>=2.2
+numpy>=2.0
+pyarrow>=17.0
+plotly>=6.0
+scikit-learn>=1.5

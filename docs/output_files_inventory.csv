@@ -1,0 +1,10 @@
+file,description,grain,rows,size_mb
+data/processed/divvy_trips_clean.parquet,Cleaned master table; one row per trip.,trip,11413351,406.78
+data/processed/divvy_trips_sample.csv,"Random sample of the cleaned trips, same columns (CSV, for inspection and submission).",trip (sample),50000,15.29
+data/processed/divvy_trips_sample.parquet,Same sample in Parquet.,trip (sample),50000,2.93
+data/processed/cube_date_hour.parquet,"Dashboard cube: trips, valid-duration count and sum, distance, missing-station counts.",date x hour x rider x bike,70518,1.81
+data/processed/cube_duration_bins.parquet,Dashboard cube for duration distributions.,date x rider x bike x duration band,29865,0.07
+data/processed/cube_station_week.parquet,Dashboard cube for station rankings and map; start and end roles.,week x role x station x rider x bike,611651,6.31
+data/processed/cube_od_month.parquet,Origin-destination flows for pairs with at least 30 trips.,start station x end station x month x rider,1288947,9.06
+data/processed/station_profile.csv,"Station dimension: coordinates, volumes, shares, durations, net flow.",station,1966,0.54
+data/processed/station_hour_matrix.csv,Hourly start counts per station (input to demand-profile clustering).,station x hour,1958,0.18
