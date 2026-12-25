@@ -215,6 +215,33 @@ with tab_ov:
                       hovertemplate="%{label}: %{value:,.0f} trips (%{percent})<extra></extra>", sort=False)
     r1[1].plotly_chart(style_fig(fig, 330, legend=False), width="stretch")
 
+    # --- year over year: same calendar months, 2024 vs 2025 (follows rider/vehicle filters, ignores the date range so both years are comparable)
+    yy = sel(dh, pd.Timestamp(DMIN), pd.Timestamp(DMAX)).assign(year=lambda x: x.start_date.dt.year.astype(str), m=lambda x: x.start_date.dt.month)
+    yy = yy.groupby(["year", "m"], observed=True).trips.sum().reset_index()
+    MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    yy["Month"] = yy.m.map(lambda i: MN[i - 1])
+    fig = px.line(yy, x="Month", y="trips", color="year", markers=True, title="Same months, two years (year over year)",
+                  color_discrete_map={"2024": "#8A94A6", "2025": INK}, category_orders={"Month": MN})
+    fig.update_traces(line_width=2.4, hovertemplate="%{x} %{fullData.name}<br>%{y:,.0f} trips<extra></extra>")
+    for tr in fig.data:
+        if tr.name == "2024": tr.line.dash = "dash"
+    fig.update_xaxes(title=None); fig.update_yaxes(title="Trips per month", rangemode="tozero")
+    yc = st.columns([3, 2])
+    yc[0].plotly_chart(style_fig(fig, 330), width="stretch")
+    pv = yy.pivot(index="m", columns="year", values="trips").reindex(range(1, 13))
+    if {"2024", "2025"} <= set(pv.columns):
+        pv["chg"] = pv["2025"] / pv["2024"] - 1
+        ok = pv.dropna(subset=["chg"])
+        if len(ok):
+            lo, hi = ok.chg.idxmin(), ok.chg.idxmax()
+            yc[1].markdown("**Year-over-year change (2025 vs 2024)**")
+            yc[1].metric(f"Largest fall: {MN[lo - 1]}", f"{ok.chg[lo]:+.0%}", border=True)
+            yc[1].metric(f"Largest rise: {MN[hi - 1]}", f"{ok.chg[hi]:+.0%}", border=True)
+    yc[1].caption("Follows the rider and vehicle filters but ignores the date range, so both years stay comparable. "
+                  "Sep 2024 includes 144k electric-scooter trips (a vehicle type absent from other months), which inflates that month; "
+                  "untick Electric scooter in the sidebar to remove it.")
+    table_view(pv.rename(index=dict(enumerate(MN, 1))).round(3), "Data table: trips by month and year")
+
     r2 = st.columns(2)
     # --- vehicle mix by month
     vm = f.assign(month=f.start_date.dt.strftime("%Y-%m")).groupby(["month", "rideable_type"], observed=True).trips.sum().reset_index()
