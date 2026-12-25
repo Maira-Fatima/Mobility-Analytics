@@ -404,14 +404,18 @@ with tab_flow:
         k1[1].metric("Round trips (same station)", f"{fmt_int(rt)} ({rt / tot_od:.0%})", border=True)
         k1[2].metric("Distinct partner stations", fmt_int(len(g)), border=True)
         gt = (g[g[other] != fstation] if drop_round else g).nlargest(topn, "trips").sort_values("trips")
-        fig = go.Figure(go.Bar(x=gt.trips, y=gt[other], orientation="h", customdata=np.c_[gt.member_share, gt.mean_dur, gt.trips / tot_od],
-                               marker=dict(color=gt.member_share, colorscale=DIV_SCALE, cmin=0, cmax=1, cmid=cur["member"], line=dict(color="white", width=1),
-                                           colorbar=dict(title="Member share", thickness=10, tickformat=".0%")),
-                               hovertemplate="%{y}<br>%{x:,.0f} trips (%{customdata[2]:.1%} of this station's pairs)<br>member share %{customdata[0]:.0%}<br>mean duration %{customdata[1]:.1f} min<extra></extra>"))
-        fig.update_layout(title=(f"Top destinations from {fstation}" if out else f"Top origins into {fstation}"))
-        fig.update_xaxes(title="Trips")
-        st.plotly_chart(style_fig(fig, max(320, 26 * topn + 90), legend=False), width="stretch")
-        table_view(g.sort_values("trips", ascending=False).round(3), "Data table: all partner stations")
+        if gt.empty:
+            st.info(f"All {fmt_int(tot_od)} qualifying trips for this station and selection are round trips (same start and end station), "
+                    "so nothing remains after excluding them. Untick 'Exclude round trips' to see them, or choose another station.")
+        else:
+            fig = go.Figure(go.Bar(x=gt.trips, y=gt[other], orientation="h", customdata=np.c_[gt.member_share, gt.mean_dur, gt.trips / tot_od],
+                                   marker=dict(color=gt.member_share, colorscale=DIV_SCALE, cmin=0, cmax=1, cmid=cur["member"], line=dict(color="white", width=1),
+                                               colorbar=dict(title="Member share", thickness=10, tickformat=".0%")),
+                                   hovertemplate="%{y}<br>%{x:,.0f} trips (%{customdata[2]:.1%} of this station's pairs)<br>member share %{customdata[0]:.0%}<br>mean duration %{customdata[1]:.1f} min<extra></extra>"))
+            fig.update_layout(title=(f"Top destinations from {fstation}" if out else f"Top origins into {fstation}"))
+            fig.update_xaxes(title="Trips")
+            st.plotly_chart(style_fig(fig, max(320, 26 * topn + 90), legend=False), width="stretch")
+            table_view(g.sort_values("trips", ascending=False).round(3), "Data table: all partner stations")
 
     st.subheader("System-wide flows: busiest station pairs")
     sc = st.columns([2, 2])
