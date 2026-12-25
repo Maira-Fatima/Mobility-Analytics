@@ -1,7 +1,7 @@
 # G-14 | Bike-Sharing Mobility Analytics (Divvy 2024-2025)
 
-**Live dashboard:** [add link after hosting]  
-**Team:** [name 1], [name 2] · DSC327 Data Visualization Techniques, BDS 6, Fall 2026
+**Live dashboard:** [https://mobility-analytics-u4ver2jxlueqrr8a5hteuj.streamlit.app/]  
+**Team:** [Maira Fatima], [Bilal Shabbir] · DSC327 Data Visualization Techniques, BDS 6, Fall 2026
 
 ![Dashboard overview](figures/dashboard/01_overview.png)
 
